@@ -1,0 +1,17 @@
+Category,Component,v1.0 qty (00-59 s),v2.0 qty (23:59:59),Extra to buy,Notes
+Clock,NE555 (DIP-8),1,1,0,Upgrade option: 32.768 kHz crystal and CD4060
+Logic - FF,"74LS76A (dual JK-FF, DIP-16)",4,11,7,21 of 22 FFs used (1 spare); avoid mixing with 74LS73 or 74LS107
+Logic - NAND,"74LS00 (quad 2-input NAND, DIP-14)",1,2,1,6 of 8 gates used; 2 spare gates usable as SR debounce latch
+Logic - AND,"74LS08 (quad 2-input AND, DIP-14)",1,2,1,8 of 8 gates used (100% utilized)
+Decoder,"74LS47 (BCD to 7-seg, DIP-16)",2,6,4,"Active-LOW open-collector; tie LT', BI'/RBO', and RBI' to +5 V"
+Display,7-segment LED (Common Anode),2,6,4,HH:MM:SS digits
+Resistor,"220 ohm (1/4 W, per segment)",14,42,28,Safe current limiting (~12.3 mA per red LED segment at 5 V)
+Resistor,1 k ohm (1/4 W),1,1,0,NE555 R1
+Resistor,68 k ohm (1/4 W) or 62 k plus 10 k trimmer,1,1,0,NE555 R2 (trimmer enables exact 1.000 Hz tuning)
+Resistor,10 k ohm (1/4 W),2,2,0,Button pull-ups R3 (Reset) and R4 (Start/Pause)
+Capacitor,10 uF electrolytic (>=16 V),1,1,0,NE555 C1
+Capacitor,100 nF ceramic (code 104),4,12,8,Pin 5 bypass (or 10 nF) and power decoupling across IC rails
+Input,Tactile push button (NO),2,2,0,Start/Pause and Reset
+Power,Regulated +5 V DC supply,1 (>=0.3 A),1 (>=1.0 A),1,All 6 digits at 88:88:88 draws ~0.52 A LEDs plus ~0.25 A TTL
+Optional,74LS14 Schmitt trigger (DIP-14),0,1,1,Alternative button debouncer if not using spare NAND gates
+Optional,"IC DIP sockets (16-pin, 14-pin, 8-pin)",9,22,13,Recommended when soldering 22 ICs

@@ -1,0 +1,14 @@
+Item,Part name (original BOM),Quantity,Check,Function and technical note
+1,NE555,1,,Astable ~1.053 Hz clock generator (U1)
+2,*7447,2,,BCD-to-7-segment decoder and driver for Common Anode LEDs (U5 and U8)
+3,*7400,1,,Quad 2-input NAND - 2 gates used (U4:A Mod-10 and U4:B Mod-6)
+4,*7408,1,x,"Quad 2-input AND - 3 gates used (U9:A, U9:B, and U9:C)"
+5,74LS76/74LS73/74LS107,4,,"8 JK-FFs total: 7 counting T-FF and 1 Start/Pause latch (U2, U3, U6, and U7)"
+6,7-Seg Common Anode,2,,2-digit seconds LED display (00 to 59)
+7,Tro 18,2,x,Warning: 18 ohm too low at 5 V; replace with 180 to 330 ohm per segment (14 pcs)
+8,1K,1,x,NE555 timing resistor R1 (VCC to pin 7)
+9,68K,1,,NE555 timing resistor R2 (pin 7 to pins 2 and 6)
+10,4.7K-10K,2,,Pull-up resistors R3 (Reset) and R4 (Start/Pause)
+11,10uF hoa,1,,NE555 timing electrolytic capacitor C1 (>=16 V)
+12,Nut,2,x,Normally open tactile push buttons: Start/Pause and Reset
+13,Tu 104,4,x,100 nF ceramic caps for NE555 pin 5 bypass (Proteus shows C2 = 10 nF) and IC decoupling
