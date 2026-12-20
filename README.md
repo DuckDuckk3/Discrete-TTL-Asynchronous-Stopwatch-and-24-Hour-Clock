@@ -243,4 +243,4 @@ ttl-tff-stopwatch-24h/
 
 ## License
 
-Released under the [MIT License](LICENSE). Replace `<your-name>` in `LICENSE` before publishing.
+Released under the [MIT License](LICENSE).
