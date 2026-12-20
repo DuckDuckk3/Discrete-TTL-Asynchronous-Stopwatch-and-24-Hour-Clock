@@ -1,0 +1,28 @@
+# Proteus backup, temporary, and workspace files
+*.DBK
+*.PWI
+*.SDF
+*.BACKUP
+*.DML
+*.LTF
+Last Loaded *.pdsprj
+Backups/
+Project Backups/
+
+# KiCad temporary files
+*.kicad_pcb-bak
+*.kicad_sch-bak
+*-backups/
+fp-info-cache
+
+# OS and Office temporary files
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*.xlsx
+~$*.pptx
+~$*.docx
+
+# Large raw video files (assets/demo-simulation.gif is already included)
+# *.avi
+# *.mov
