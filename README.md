@@ -106,10 +106,10 @@ Full derivations, truth tables, and design rationale are in [`docs/theory-of-ope
 
 1. **Minutes (`MM`, Mod-60):** Duplicate the seconds Mod-60 block (7 T-FFs). Drive `M_Units CLK` from `S_Tens Q2` (`U7:A` pin 15, falling edge on `59 -> 00`).
 2. **Hours (`HH`, Mod-24):** Use **6 T-FFs** (4 for units `0–9`, 2 for tens `0–2`). Drive `H_Units CLK` from `M_Tens Q2` and `H_Tens CLK` from `H_Units Q3`:
-    $$\text{NAND}_{10} = \overline{H_{U3} \cdot H_{U1}}$$ (normal `09 -> 10` and `19 -> 20` rollover)
-    $$\text{NAND}_{24} = \overline{H_{T1} \cdot H_{U2}}$$ (resets both hours digits at `24 -> 00:00`)
-    $$\overline{\text{CLR}}_{H\_\text{Tens}} = \text{NAND}_{24} \cdot \overline{\text{RST}}$$
-    $$\overline{\text{CLR}}_{H\_\text{Units}} = \text{NAND}_{10} \cdot \overline{\text{CLR}}_{H\_\text{Tens}}$$
+    - $$\text{NAND}_{10} = \overline{H_{U3} \cdot H_{U1}}$$ (normal `09 -> 10` and `19 -> 20` rollover)
+    - $$\text{NAND}_{24} = \overline{H_{T1} \cdot H_{U2}}$$ (resets both hours digits at `24 -> 00:00`)
+    - $$\overline{\text{CLR}}_{H\_\text{Tens}} = \text{NAND}_{24} \cdot \overline{\text{RST}}$$
+    - $$\overline{\text{CLR}}_{H\_\text{Units}} = \text{NAND}_{10} \cdot \overline{\text{CLR}}_{H\_\text{Tens}}$$
 
 ### IC utilization summary (`00:00:00` to `23:59:59`)
 - **Flip-flops (`74LS76A`):** `7 (SS) + 7 (MM) + 6 (HH) + 1 (Start/Pause) = 21` -> **11× `74LS76A`** (1 spare FF).
